@@ -1,0 +1,765 @@
+<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Funnel Tech | High-End Web &amp; Funnels</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #020202;
+}
+h1, h2, h3, h4, h5, .brand-font {
+font-family: 'Space Grotesk', sans-serif;
+}
+.grain-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 50;
+opacity: 0.03;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+@keyframes beam {
+0%, 100% { opacity: 0.3; transform: scaleX(1); }
+50% { opacity: 0.6; transform: scaleX(1.1); }
+}
+.animate-beam {
+animation: beam 8s ease-in-out infinite;
+}
+details > summary {
+list-style: none;
+}
+details > summary::-webkit-details-marker {
+display: none;
+}
+.toggle-checkbox:checked {
+right: 0;
+border-color: #68D391;
+}
+.toggle-checkbox:checked + .toggle-label {
+background-color: #68D391;
+}
+/* Custom Checkbox Design */
+.custom-check {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 1.25rem;
+height: 1.25rem;
+border-radius: 9999px;
+background-color: rgba(132, 204, 22, 0.1);
+color: #a3e635;
+flex-shrink: 0;
+}
+</style></head>
+<body class="antialiased overflow-x-hidden selection:bg-lime-500/30 selection:text-lime-200 text-neutral-200 bg-[#020202]">
+    <div class="fixed top-0 w-full h-screen -z-10 bg-cover bg-center" style="background-image: url(&quot;https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d1d27a05-67b5-4600-85b5-0a9bb8deb91b_3840w.webp&quot;);; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)" data-alpha-mask="80"></div>
+
+
+    <!-- Dark Beams Background -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 bg-[#020202]">
+        <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-neutral-800/20 blur-[100px] rounded-full mix-blend-screen opacity-40 animate-beam"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#111111] via-[#020202] to-[#020202] opacity-80"></div>
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[40%] h-[500px] bg-gradient-to-b from-lime-900/10 to-transparent blur-[80px]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    </div>
+
+    <!-- Grain Texture Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed z-40 md:px-12 flex text-white mix-blend-difference w-full pt-6 pr-6 pb-6 pl-6 top-0 items-center justify-between">
+        <div class="hidden md:flex flex-col items-start gap-1">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-lime-500"></span>
+                </span>
+                <span class="text-xs uppercase tracking-widest text-neutral-400">Available for Projects</span>
+            </div>
+            <span class="text-xs text-neutral-500 font-mono pl-4">QUOTA 02/05 2024</span>
+        </div>
+
+        <div class="hidden md:flex flex-col items-end">
+            <span class="text-xs text-neutral-300 font-mono" style="mask-image: linear-gradient(30deg, transparent, black 0%, black 100%, transparent);" id="clock">07:56 PM</span>
+            <span class="uppercase text-xs text-neutral-500 tracking-wider">PHP - Philippines</span>
+        </div>
+
+        <button class="md:hidden text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-6 h-6"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+        </button>
+
+        <a href="#" class="hidden md:flex items-center gap-2 px-5 py-2 rounded-full border border-neutral-700 bg-neutral-900/50 hover:bg-neutral-800 hover:border-lime-500/50 transition-all duration-300 group backdrop-blur-sm">
+            <span class="text-xs uppercase tracking-widest font-medium">Let's Talk</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4 text-lime-400 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <main class="min-h-screen flex flex-col w-full z-10 pt-24 pb-8 relative justify-between">
+        
+        <div class="container md:px-12 flex flex-col flex-grow h-full mr-auto ml-auto pr-6 pl-6 relative justify-between">
+            
+            <!-- Main Title Area -->
+            <div class="relative z-20 mt-10 md:mt-20">
+                <div class="flex flex-col">
+                    <div class="flex items-start">
+                        <h1 class="brand-font text-[13vw] md:text-[11vw] leading-[0.8] font-semibold tracking-tighter text-white uppercase mix-blend-overlay opacity-90">
+                            Black
+                        </h1>
+                    </div>
+                    <div class="flex items-start">
+                        <h1 class="brand-font text-[13vw] md:text-[11vw] leading-[0.8] font-semibold tracking-tighter text-white uppercase relative z-20">
+                            Funnel
+                        </h1>
+                        <span class="text-lg md:text-3xl font-light text-neutral-500 mt-2 md:mt-4 ml-2 align-top">®</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 mt-2 ml-2">
+                    <span class="text-xs tracking-[0.2em] uppercase text-lime-400/80 border border-lime-500/30 px-2 py-1 rounded bg-lime-900/10">Design + Strategy</span>
+                </div>
+            </div>
+
+            <!-- Bottom Area -->
+            <div class="grid grid-cols-1 md:grid-cols-12 w-full pb-8 gap-x-8 gap-y-8 items-end">
+                <!-- Description -->
+                <div class="md:col-span-6 relative">
+                    <div class="absolute -left-4 top-0 w-[1px] h-full bg-gradient-to-b from-lime-500/50 to-transparent"></div>
+                    <div class="pl-4">
+                        <h2 class="md:text-4xl brand-font leading-tight text-2xl font-medium text-white tracking-tight mb-4">
+                            Beyond Visuals.<br>
+                            <span class="text-neutral-500">Built for ROI.</span>
+                        </h2>
+                        <p class="text-base md:text-lg font-light text-neutral-400 leading-relaxed max-w-lg">
+                            We engineer <span class="text-white font-normal">high-end websites and funnels</span> for service-based businesses. Blending futuristic aesthetics with psychological triggers to maximize conversion rates.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                            <a href="#" class="inline-flex justify-center items-center gap-2 px-8 py-3 bg-lime-400 text-black rounded-full text-sm font-semibold tracking-wide hover:bg-lime-300 transition-colors">
+                                Start Project
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                            </a>
+                            <a href="#" class="inline-flex justify-center items-center gap-2 px-8 py-3 border border-neutral-700 text-white rounded-full text-sm font-medium tracking-wide hover:bg-neutral-800 transition-colors">
+                                Book Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spacer -->
+                <div class="hidden md:block md:col-span-2"></div>
+
+                <!-- Social Proof -->
+                <div class="md:col-span-4 flex flex-col justify-end">
+                    <div class="border-t border-neutral-800 pt-6">
+                         <div class="flex items-center gap-3 mb-2">
+                             <div class="flex -space-x-2">
+                                 <div class="w-8 h-8 rounded-full bg-neutral-800 border border-neutral-900 flex items-center justify-center text-xs text-white">L</div>
+                                 <div class="w-8 h-8 rounded-full bg-neutral-700 border border-neutral-900 flex items-center justify-center text-xs text-white">S</div>
+                                 <div class="w-8 h-8 rounded-full bg-lime-900 border border-neutral-900 flex items-center justify-center text-xs text-lime-400">+</div>
+                             </div>
+                             <span class="text-sm text-white font-medium">40+ Agencies</span>
+                         </div>
+                        <span class="text-xs text-neutral-500 uppercase tracking-widest">Trusted Partners</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute bottom-10 left-0 w-full px-6 md:px-12 flex justify-between pointer-events-none mix-blend-overlay">
+             <span class="text-[10px] text-neutral-600 tracking-[0.5em] uppercase opacity-50">System.01</span>
+             <span class="text-[10px] text-neutral-600 tracking-[0.5em] uppercase opacity-50">Scroll_Y</span>
+        </div>
+    </main>
+
+    <!-- Section 2: The Problem -->
+    <section class="py-24 md:py-32 relative z-10 border-t border-neutral-900">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-xs font-mono text-lime-500 mb-6 block tracking-widest uppercase">The Old Way</span>
+                <h2 class="lg:text-6xl md:text-4xl text-4xl font-semibold text-white tracking-tight mb-6">
+                    Most Service Websites Are Just <br> <span class="text-neutral-600">Expensive Business Cards.</span>
+                </h2>
+                <h3 class="text-xl text-neutral-400 font-light mb-8">Stop settling for "pretty." It’s costing you clients.</h3>
+                
+                <div class="grid md:grid-cols-2 gap-12 text-left mt-16 max-w-3xl mx-auto bg-neutral-900/20 p-8 rounded-2xl border border-neutral-800/50 backdrop-blur-sm">
+                    <div class="">
+                        <div class="flex items-center gap-2 mb-3 text-red-400/80">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="x-circle" class="lucide lucide-x-circle w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>
+                            <span class="text-sm uppercase tracking-wider font-semibold">The Liability</span>
+                        </div>
+                        <p class="text-neutral-400 leading-relaxed font-light text-sm">
+                            In a crowded digital landscape, blending in is a death sentence. Most agencies will build you a website that looks nice but does nothing. No strategy. No sales logic.
+                        </p>
+                    </div>
+                    <div class="">
+                        <div class="flex items-center gap-2 mb-3 text-lime-400/80">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                            <span class="text-sm uppercase tracking-wider font-semibold">The Asset</span>
+                        </div>
+                        <p class="text-neutral-400 leading-relaxed font-light text-sm">
+                            If your site isn’t actively turning visitors into booked appointments, it’s not an asset—it’s a liability. You don’t need a brochure; you need a 24/7 sales acquisition system.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Methodology -->
+    <section class="py-24 relative z-10 bg-neutral-900/10">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="mb-16 md:mb-24 max-w-2xl">
+                <span class="text-xs font-mono text-lime-500 mb-4 block tracking-widest uppercase">Methodology</span>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-4">The Architecture of Conversion.</h2>
+                <p class="text-lg font-light text-neutral-500" style="">Where design aesthetics meet neuromarketing.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative p-8 rounded-xl border border-neutral-800 bg-[#050505] hover:border-lime-500/30 transition-all duration-500">
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 text-lime-400 group-hover:scale-110 transition-transform duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain-circuit" class="lucide lucide-brain-circuit w-6 h-6"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M9 13a4.5 4.5 0 0 0 3-4"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 0 1 2 2v1"></path><path d="M12 8h8"></path><path d="M16 8V5a2 2 0 0 1 2-2"></path><circle cx="16" cy="13" r=".5"></circle><circle cx="18" cy="3" r=".5"></circle><circle cx="20" cy="21" r=".5"></circle><circle cx="20" cy="8" r=".5"></circle></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Psychological Triggers</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light">
+                        We don’t guess. We engineer layouts using cognitive biases and persuasion principles that compel visitors to take action instinctively.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative p-8 rounded-xl border border-neutral-800 bg-[#050505] hover:border-lime-500/30 transition-all duration-500">
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 text-lime-400 group-hover:scale-110 transition-transform duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="gem" class="lucide lucide-gem w-6 h-6"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"></path><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"></path><path d="M2 9h20"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Futuristic Aesthetics</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light">
+                        Establish instant authority. Our designs are clean, bold, and immersive. We position your brand as the premium, high-tech leader in your niche.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative p-8 rounded-xl border border-neutral-800 bg-[#050505] hover:border-lime-500/30 transition-all duration-500">
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-6 text-lime-400 group-hover:scale-110 transition-transform duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-2" class="lucide lucide-bar-chart-2 w-6 h-6"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Built for ROI</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed font-light">
+                        Every pixel has a purpose. From load speed to button placement, our primary metric is your Return on Investment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Services (Redesigned Grid) -->
+    <section class="py-24 relative z-10 border-t border-neutral-900 bg-[#020202]">
+        <div class="container mx-auto px-6 md:px-12">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-mono text-lime-500 mb-4 block tracking-widest uppercase">Our Capabilities</span>
+                    <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6">
+                        Digital Engineering <br>
+                        <span class="text-neutral-500">For Market Leaders.</span>
+                    </h2>
+                    <p class="text-neutral-400 font-light text-lg">
+                        We don't just "make websites." We build commercial assets that capture attention and convert traffic into revenue.
+                    </p>
+                </div>
+                <a href="#" class="group flex items-center gap-2 text-sm text-white border border-neutral-800 bg-neutral-900/50 px-5 py-2.5 rounded-full hover:border-lime-500/50 transition-all">
+                    View Full Capabilities
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+            </div>
+    
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Service 1: Web Architecture -->
+                <div class="group p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:bg-neutral-900/30 hover:border-lime-500/30 transition-all duration-500 relative overflow-hidden flex flex-col">
+                    <div class="absolute -right-12 -top-12 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 text-white pointer-events-none">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg>
+                    </div>
+                    
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-lime-400 mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_15px_rgba(132,204,22,0.1)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-check"><path d="m9 10 2 2 4-4"></path><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M12 17v4"></path><path d="M8 21h8"></path></svg>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-4 tracking-tight">Web Architecture</h3>
+                    <p class="text-sm text-neutral-400 font-light mb-8 leading-relaxed flex-grow">
+                        Bespoke websites designed to position you as the undeniable authority. Fast, responsive, and aesthetically superior to your competition.
+                    </p>
+                    
+                    <div class="space-y-3 border-t border-neutral-800 pt-6">
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> 3D &amp; WebGL Interactions
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> Headless CMS Development
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> Technical SEO Foundation
+                       </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Conversion Funnels -->
+                <div class="group p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:bg-neutral-900/30 hover:border-lime-500/30 transition-all duration-500 relative overflow-hidden flex flex-col">
+                    <div class="absolute -right-12 -top-12 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 text-white pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-lime-400 mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_15px_rgba(132,204,22,0.1)]">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-funnel"><path d="M22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3z"></path></svg>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-4 tracking-tight">Conversion Funnels</h3>
+                    <p class="text-sm text-neutral-400 font-light mb-8 leading-relaxed flex-grow">
+                        Direct response pages engineered to capture leads. We optimize layout, offer presentation, and user flow to maximize your ad spend ROI.
+                    </p>
+                    
+                    <div class="space-y-3 border-t border-neutral-800 pt-6">
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> Sales Copywriting
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> A/B Split Testing
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> VSL Scripting
+                       </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Systems & Automation -->
+                <div class="group p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:bg-neutral-900/30 hover:border-lime-500/30 transition-all duration-500 relative overflow-hidden flex flex-col">
+                    <div class="absolute -right-12 -top-12 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 text-white pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 12a5 5 0 0 1 5-5M12 12a5 5 0 0 0-5 5"></path></svg>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center text-lime-400 mb-8 group-hover:scale-110 transition-transform duration-500 shadow-[0_0_15px_rgba(132,204,22,0.1)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-webhook"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path></svg>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-4 tracking-tight">Systems &amp; Automation</h3>
+                    <p class="text-sm text-neutral-400 font-light mb-8 leading-relaxed flex-grow">
+                        Connect your frontend to your backend. We build the infrastructure that nurtures leads and books appointments while you sleep.
+                    </p>
+                    
+                    <div class="space-y-3 border-t border-neutral-800 pt-6">
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> CRM Integration
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> Email Nurture Sequences
+                       </div>
+                       <div class="flex items-center gap-3 text-xs text-neutral-300 font-medium uppercase tracking-wide">
+                          <span class="w-1.5 h-1.5 rounded-full bg-lime-500"></span> Analytics Dashboards
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Portfolio / Social Proof -->
+    <section class="bg-[#030303] z-10 pt-24 pb-24 relative">
+        <div class="container md:px-12 mr-auto ml-auto pr-6 pl-6">
+            <div class="mb-16 text-center max-w-2xl mx-auto">
+                <span class="text-xs font-mono text-lime-500 mb-4 block tracking-widest uppercase">Work</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white">Results Are The Only Metric That Matters.</h2>
+            </div>
+
+            <!-- Abstract Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 mb-16 gap-8">
+    <!-- Project Card 1 -->
+    <div class="group block cursor-pointer">
+        <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 transition-all duration-500 group-hover:border-lime-500/30 group-hover:shadow-[0_0_40px_-10px_rgba(132,204,22,0.15)]">
+            <img src="https://images.unsplash.com/photo-1640906152676-dace6710d24b?w=2160&amp;q=80" alt="FinTech Dark Mode" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+            <div class="transition-colors duration-500 group-hover:bg-black/20 bg-black/0 absolute top-0 right-0 bottom-0 left-0"></div>
+            
+            <!-- Hover Tag -->
+            <div class="absolute top-4 right-4 translate-y-[-10px] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span class="inline-flex items-center cursor-pointer text-xs font-medium text-white bg-black/60 border-neutral-700/50 border rounded-full pt-1 pr-3 pb-1 pl-3 backdrop-blur-md" onclick="window.location.href='/www.dallaspartybike.com'" role="button">View Live Site</span>
+            </div>
+        </div>
+        
+        <div class="mt-5 flex items-start justify-between">
+            <div class="space-y-1">
+                <h3 class="transition-colors group-hover:text-lime-400 text-xl font-medium text-white tracking-tight" style="">Website Redesign</h3>
+                <p class="text-sm font-normal text-neutral-500" style="">Home Page • Pedal Pub Business</p>
+            </div>
+            <div class="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900 text-neutral-400 transition-all duration-300 group-hover:border-lime-500/30 group-hover:bg-lime-500/10 group-hover:text-lime-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Card 2 -->
+    <div class="group block cursor-pointer">
+        <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 transition-all duration-500 group-hover:border-lime-500/30 group-hover:shadow-[0_0_40px_-10px_rgba(132,204,22,0.15)]">
+            <img src="https://images.unsplash.com/photo-1629946832022-c327f74956e0?w=2160&amp;q=80" alt="Agency Funnel" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/20"></div>
+
+             <!-- Hover Tag -->
+            <div class="absolute top-4 right-4 translate-y-[-10px] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span class="inline-flex items-center text-xs font-medium text-white bg-black/60 border-neutral-700/50 border rounded-full pt-1 pr-3 pb-1 pl-3 backdrop-blur-md cursor-pointer" onclick="window.location.href='/www.'" role="button">
+                    View Live Site
+                </span>
+            </div>
+        </div>
+        
+        <div class="mt-5 flex items-start justify-between">
+            <div class="space-y-1">
+                <h3 class="transition-colors group-hover:text-lime-400 text-xl font-medium text-white tracking-tight" style="">Agency Funnel</h3>
+                <p class="text-sm font-normal text-neutral-500">Landing Page • High Conversion</p>
+            </div>
+            <div class="flex transition-all duration-300 group-hover:border-lime-500/30 group-hover:bg-lime-500/10 group-hover:text-lime-400 text-neutral-400 bg-neutral-900 w-10 h-10 border-neutral-800 border rounded-full items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10" class=""></path><path d="M7 17 17 7" class=""></path></svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Testimonial -->
+            <div class="bg-gradient-to-b from-neutral-900/30 to-transparent border border-neutral-800 p-8 md:p-12 rounded-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-12 opacity-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="currentColor" class="text-lime-500"><path d="M14.017 21L14.017 18C14.017 16.8954 13.1216 16 12.017 16H9C9.00001 15 9.00001 14 9.00001 13C9.00001 10.0001 12 7.00006 12 7.00006V4C12 4 4.00001 4.00006 4.00001 12.0001V18C4.00001 19.1046 4.89544 20 6.00001 20H12.017V21ZM24.017 21L24.017 18C24.017 16.8954 23.1216 16 22.017 16H19C19 15 19 14 19 13C19 10.0001 22 7.00006 22 7.00006V4C22 4 14 4.00006 14 12.0001V18C14 19.1046 14.8954 20 16 20H22.017V21Z"></path></svg>
+                </div>
+                <blockquote class="relative z-10">
+                    <p class="text-lg md:text-2xl font-light text-neutral-200 leading-relaxed italic">
+                        "Black Funnel Tech didn't just redesign our site; they completely re-engineered how we get clients. Our booking rate increased by 200% in the first month. The design is unlike anything else in our industry."
+                    </p>
+                    <footer class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-neutral-700 flex items-center justify-center font-bold text-white">J</div>
+                        <div class="">
+                            <div class="text-white font-medium">James T.</div>
+                            <div class="text-xs text-neutral-500 uppercase tracking-wide">CEO of Vertex Agency</div>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
+
+            <!-- Logo Strip -->
+            <div class="mt-16 pt-8 border-t border-neutral-900 flex flex-wrap justify-center gap-8 md:gap-16 opacity-40 grayscale">
+                 <!-- Simple text logos for demo purposes -->
+                 <span class="text-xl font-bold font-sans">VERTEX</span>
+                 <span class="text-xl font-semibold font-serif">Aura</span>
+                 <span class="text-xl font-bold tracking-tighter">NEXUS</span>
+                 <span class="text-xl font-medium font-mono">/// CodeLabs</span>
+                 <span class="text-xl font-bold italic">Shift.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Process -->
+    <section class="py-24 relative z-10">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="mb-16">
+                <span class="text-xs font-mono text-lime-500 mb-4 block tracking-widest uppercase">Process</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white">From Concept to Deployment.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-gradient-to-r from-neutral-800 via-lime-900/50 to-neutral-800 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="relative">
+                    <div class="w-8 h-8 rounded-full bg-[#020202] border border-lime-500/50 flex items-center justify-center text-lime-500 text-xs font-bold mb-6 z-10">01</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Discovery &amp; Audit</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">We deep-dive into your current metrics and competitor landscape to find the gaps.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative">
+                    <div class="w-8 h-8 rounded-full bg-[#020202] border border-neutral-700 flex items-center justify-center text-neutral-400 text-xs font-bold mb-6 z-10">02</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Blueprint Strategy</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">We map out the user journey, copywriting angles, and conversion points before design starts.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative">
+                    <div class="w-8 h-8 rounded-full bg-[#020202] border border-neutral-700 flex items-center justify-center text-neutral-400 text-xs font-bold mb-6 z-10">03</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">The Build</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">We design your asset using high-end visuals and code it for lightning-fast performance.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative">
+                    <div class="w-8 h-8 rounded-full bg-[#020202] border border-neutral-700 flex items-center justify-center text-neutral-400 text-xs font-bold mb-6 z-10">04</div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Launch &amp; Optimize</h3>
+                    <p class="text-sm text-neutral-500 leading-relaxed">We deploy your site, connect the analytics, and ensure all systems are firing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6.5: Pricing -->
+    <section class="py-24 relative z-10 border-t border-neutral-900">
+        <div class="container md:px-12 mr-auto ml-auto pr-6 pl-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-mono text-lime-500 mb-4 block tracking-widest uppercase">Investment</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">Transparent Pricing.</h2>
+                <p class="text-neutral-400 font-light text-lg">Choose the vehicle that fits your current growth stage.</p>
+                
+                <!-- Toggle -->
+                
+            </div>
+
+            <!-- One-Time Project Grid -->
+            <div id="pricing-onetime" class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start transition-all duration-300 opacity-100">
+                
+                <!-- Card 1: Starter -->
+                <div class="p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:border-neutral-700 transition-colors">
+                    <h3 class="text-lg font-medium text-white mb-2">The Funnel</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">For campaigns needing immediate ROAS.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight" style="">$1,500</span>
+                        <span class="text-neutral-500 text-sm">/ project</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-white text-center text-sm font-medium rounded-lg transition-colors mb-8">
+                        Get Started
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-400 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Single High-Converting Landing Page</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Sales Copywriting Included</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Mobile Optimized Design</li>
+                        <li class="flex gap-3 gap-x-3 gap-y-3 items-start" style=""><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Basic CRM Integration and Automations</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Growth (Highlighted) -->
+                <div class="relative p-8 rounded-2xl border border-lime-500/50 bg-[#080808] shadow-[0_0_50px_-20px_rgba(132,204,22,0.15)] transform md:-translate-y-4">
+                    <div class="absolute top-0 right-0 left-0 h-[1px] bg-gradient-to-r from-transparent via-lime-500 to-transparent opacity-50"></div>
+                    <div class="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest text-lime-400 bg-lime-900/20 px-2 py-1 rounded border border-lime-500/20">Popular</div>
+                    
+                    <h3 class="text-lg font-medium text-white mb-2">Authority Site</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">Complete brand overhaul for agencies.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight">$2,400</span>
+                        <span class="text-neutral-500 text-sm">/ project</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-lime-400 hover:bg-lime-300 text-black text-center text-sm font-semibold rounded-lg transition-colors mb-8">
+                        Book Strategy Call
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-300 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 5-Page High-End Website</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Full Brand Identity Polish</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Advanced Animations &amp; Interactions</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> CMS for Case Studies</li>
+                        
+                    </ul>
+                </div>
+
+                <!-- Card 3: Enterprise -->
+                <div class="p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:border-neutral-700 transition-colors">
+                    <h3 class="text-lg font-medium text-white mb-2">The Ecosystem</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">Full automated acquisition infrastructure.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight">Custom</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-white text-center text-sm font-medium rounded-lg transition-colors mb-8">
+                        Contact Sales
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-400 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Multi-Funnel Architecture</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Email Automation Sequences</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Custom Dashboard Integration</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Dedicated Project Manager</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Monthly Retainer Grid (Hidden by default) -->
+            <div id="pricing-monthly" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8 items-start transition-all duration-300 opacity-0">
+                
+                <!-- Card 1: Maintenance -->
+                <div class="p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:border-neutral-700 transition-colors">
+                    <h3 class="text-lg font-medium text-white mb-2">Support &amp; Host</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">Keep your assets performing at peak.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight">$297</span>
+                        <span class="text-neutral-500 text-sm">/ month</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-white text-center text-sm font-medium rounded-lg transition-colors mb-8">
+                        Subscribe
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-400 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Super-Fast Global Hosting</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Monthly Security Patches</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 24/7 Uptime Monitoring</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 stroke-linejoin=" round"=""><polyline points="20 6 9 17 4 12"></polyline></svg></span> Priority Email Support</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: CRO (Highlighted) -->
+                <div class="relative p-8 rounded-2xl border border-lime-500/50 bg-[#080808] shadow-[0_0_50px_-20px_rgba(132,204,22,0.15)] transform md:-translate-y-4">
+                    <div class="absolute top-0 right-0 left-0 h-[1px] bg-gradient-to-r from-transparent via-lime-500 to-transparent opacity-50"></div>
+                    <div class="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest text-lime-400 bg-lime-900/20 px-2 py-1 rounded border border-lime-500/20">Best Value</div>
+                    
+                    <h3 class="text-lg font-medium text-white mb-2">CRO Partner</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">Data-driven iteration for higher conversions.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight">$997</span>
+                        <span class="text-neutral-500 text-sm">/ month</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-lime-400 hover:bg-lime-300 text-black text-center text-sm font-semibold rounded-lg transition-colors mb-8">
+                        Start Optimization
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-300 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Monthly A/B Testing</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Heatmap Analysis Reports</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Conversion Copy Tweaks</li>
+                        <li class="flex items-start gap-3"><span class="custom-check bg-lime-500/20 text-lime-400"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline call<="" li="">
+                    </polyline></svg></span></li></ul>
+                </div>
+
+                <!-- Card 3: Scale -->
+                <div class="p-8 rounded-2xl border border-neutral-800 bg-[#050505] hover:border-neutral-700 transition-colors">
+                    <h3 class="text-lg font-medium text-white mb-2">Growth Team</h3>
+                    <p class="text-sm text-neutral-500 mb-6 font-light">Your dedicated acquisition department.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-semibold text-white tracking-tight">$2,497</span>
+                        <span class="text-neutral-500 text-sm">/ month</span>
+                    </div>
+                    <a href="#" class="block w-full py-3 px-4 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-white text-center text-sm font-medium rounded-lg transition-colors mb-8">
+                        Join Waitlist
+                    </a>
+                    <ul class="space-y-4 text-sm text-neutral-400 font-light">
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> 1 New Landing Page / Mo</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ad Creative Direction</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Email Sequence Optimization</li>
+                        <li class="flex items-start gap-3"><span class="custom-check"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Priority Slack Channel</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center border-t border-neutral-900 pt-8">
+                <p class="text-sm text-neutral-500">Need a custom retainer package? <a href="#" class="text-lime-400 hover:text-lime-300 underline underline-offset-4">Talk to our team</a>.</p>
+            </div>
+            
+            <script>
+                function togglePricing() {
+                    const toggle = document.getElementById('pricing-toggle');
+                    const onetime = document.getElementById('pricing-onetime');
+                    const monthly = document.getElementById('pricing-monthly');
+                    const labelOne = document.getElementById('label-onetime');
+                    const labelMonth = document.getElementById('label-monthly');
+
+                    if (toggle.checked) {
+                        onetime.classList.add('hidden', 'opacity-0');
+                        onetime.classList.remove('opacity-100', 'grid');
+                        monthly.classList.remove('hidden', 'opacity-0');
+                        monthly.classList.add('grid', 'opacity-100');
+                        
+                        labelOne.classList.replace('text-white', 'text-neutral-500');
+                        labelMonth.classList.replace('text-neutral-500', 'text-white');
+                    } else {
+                        monthly.classList.add('hidden', 'opacity-0');
+                        monthly.classList.remove('opacity-100', 'grid');
+                        onetime.classList.remove('hidden', 'opacity-0');
+                        onetime.classList.add('grid', 'opacity-100');
+                        
+                        labelMonth.classList.replace('text-white', 'text-neutral-500');
+                        labelOne.classList.replace('text-neutral-500', 'text-white');
+                    }
+                }
+            </script>
+        </div>
+    </section>
+
+    <!-- Section 7: FAQ -->
+    <section class="py-24 relative z-10 bg-neutral-900/5 border-t border-b border-neutral-900">
+        <div class="container mx-auto px-6 md:px-12 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-12 text-center">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-neutral-900/20 border border-neutral-800 rounded-lg overflow-hidden transition-all duration-300 open:border-lime-900/50">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-medium select-none">
+                        Who is this specifically for?
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-neutral-500 group-open:rotate-180 transition-transform"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 font-light leading-relaxed">
+                        We work exclusively with service-based businesses (Consultants, Agencies, Medical, Real Estate, Contractors) who are selling high-ticket offers and need a premium digital presence.
+                    </div>
+                </details>
+
+                <details class="group bg-neutral-900/20 border border-neutral-800 rounded-lg overflow-hidden transition-all duration-300 open:border-lime-900/50">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-medium select-none">
+                        Do you write the copy?
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-neutral-500 group-open:rotate-180 transition-transform"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 font-light leading-relaxed">
+                        Yes. Design without copy is just decoration. We provide conversion-focused copywriting as part of our strategy phase.
+                    </div>
+                </details>
+
+                <details class="group bg-neutral-900/20 border border-neutral-800 rounded-lg overflow-hidden transition-all duration-300 open:border-lime-900/50">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-medium select-none">
+                        What platforms do you build on?
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-neutral-500 group-open:rotate-180 transition-transform"><path d="m6 9 6 6 6-6"></path></svg>
+                    </summary>
+                    <div class="px-6 pb-6 text-sm text-neutral-400 font-light leading-relaxed">
+                        We build on platforms that prioritize scale and speed (e.g., WordPress, Webflow, GoHighLevel), depending on your specific funnel needs.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 pt-32 pb-12">
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/50 to-transparent -z-10"></div>
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            
+            <h2 class="md:text-6xl text-4xl font-semibold text-white tracking-tight mb-6">
+                Your Competitors Are Still <br> Using "Brochure" Websites.
+            </h2>
+            <p class="text-lg text-neutral-400 font-light mb-12">Overtake them today with a system built for revenue.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-24">
+                <a href="#" class="inline-flex justify-center items-center gap-2 px-10 py-4 bg-lime-400 text-black rounded-full text-base font-semibold tracking-wide hover:bg-lime-300 transition-colors shadow-[0_0_20px_rgba(163,230,53,0.3)] hover:shadow-[0_0_30px_rgba(163,230,53,0.5)]">
+                    Start Project
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+                <a href="#" class="inline-flex justify-center items-center gap-2 px-10 py-4 border border-neutral-700 text-white rounded-full text-base font-medium tracking-wide hover:bg-neutral-800 transition-colors">
+                    Book Strategy Call
+                </a>
+            </div>
+
+            <div class="border-t border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-500 gap-4">
+                <div class="flex gap-6 uppercase tracking-wider">
+                    <a href="/#" class="hover:text-white transition-colors">Home</a>
+                    <a href="#" class="hover:text-white transition-colors">Case Studies</a>
+                    <a href="/#" class="hover:text-white transition-colors">Services</a>
+                    <a href="#" class="hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="">
+                    © 2025 Black Funnel Tech®. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+        
+        lucide.createIcons();
+    </script>
+
+</body></html>
+Aura Logo
+Made in Aura
+
